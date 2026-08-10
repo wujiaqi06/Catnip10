@@ -10,7 +10,7 @@
     "coordinate_id": {"pattern": "^B([1-9]|1[0-7])$"},
     "canonical_split_key": {"type": "string"},
     "output_layer": {"type": "string"},
-    "output_state": {"enum": ["observed", "NA_fuse", "NA_struct", "not_exposed", "unresolved"]},
+    "output_state": {"enum": ["OBSERVED_PRIMITIVE", "NA_FUSE", "NA_STRUCT", "NA_TOPO", "not_exposed", "unresolved"]},
     "output_status": {"enum": ["numeric", "present", "missing", "absent", "not_exposed", "unresolved"]},
     "output_value": {"type": "string"},
     "declared_coordinate_semantics": {"type": "string"}

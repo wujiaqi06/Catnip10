@@ -62,7 +62,7 @@ def validate_one(label, records, namespace, exposures, error_type):
         exposure = exposures[group]
         if row["declared_coordinate_semantics"] != exposure["declared_coordinate_semantics"]:
             raise error_type(f"Output semantics differ from exposure declaration for {label} group {group}")
-        if row["output_state"] not in {"observed", "NA_fuse", "NA_struct", "not_exposed", "unresolved"}:
+        if row["output_state"] not in {"OBSERVED_PRIMITIVE", "NA_FUSE", "NA_STRUCT", "NA_TOPO", "not_exposed", "unresolved"}:
             raise error_type(f"Invalid {label} output_state for {unique}")
         if row["output_status"] not in {"numeric", "present", "missing", "absent", "not_exposed", "unresolved"}:
             raise error_type(f"Invalid {label} output_status for {unique}")

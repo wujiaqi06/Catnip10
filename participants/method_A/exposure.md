@@ -8,7 +8,7 @@
 | `output_coordinate_semantics` | normalized single-edge values on the declared primitive axis |
 | `missingness_semantics` | unavailable primitive cell represented as `NA` |
 | `claims_primitive_axis_alignment` | yes for the normalized primitive-axis layer |
-| `exposes_primitive_state` | no; generic missingness does not distinguish `NA_fuse` from `NA_struct` |
+| `exposes_primitive_state` | no; generic missingness does not distinguish `NA_FUSE` from `NA_STRUCT` |
 | `exposes_primitive_availability` | yes |
 | `exposes_primitive_numeric` | yes |
 | `exposes_representation_identity` | yes |

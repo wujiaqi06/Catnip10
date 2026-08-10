@@ -8,7 +8,7 @@
     "step_id": {"type": "string"},
     "coordinate_id": {"pattern": "^B([1-9]|1[0-7])$"},
     "canonical_split_key": {"type": "string"},
-    "state": {"enum": ["observed", "NA_fuse", "NA_struct"]},
+    "state": {"enum": ["OBSERVED_PRIMITIVE", "NA_FUSE", "NA_STRUCT", "NA_TOPO"]},
     "expected_value": {"type": "string"},
     "composite_id": {"type": "string"},
     "composite_members": {"type": "string"},

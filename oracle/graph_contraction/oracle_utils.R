@@ -506,19 +506,19 @@ state_to_classification <- function(state, identity_tbl) {
       len_i <- state$edges$branch_length[i]
       line[members] <- if (is.na(len_i)) "" else format(len_i, digits = 10, scientific = FALSE, trim = TRUE)
     } else if (length(members) >= 2L) {
-      line[members] <- "NA_fuse"
+      line[members] <- "NA_FUSE"
       merge_groups[[length(merge_groups) + 1L]] <- members
     }
   }
 
   still_na <- names(line)[is.na(line)]
-  line[still_na] <- "NA_struct"
+  line[still_na] <- "NA_STRUCT"
 
   list(
     line = line,
     merge_groups = merge_groups,
-    na_struct = names(line)[line == "NA_struct"],
-    na_fuse = names(line)[line == "NA_fuse"]
+    na_struct = names(line)[line == "NA_STRUCT"],
+    na_fuse = names(line)[line == "NA_FUSE"]
   )
 }
 

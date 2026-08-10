@@ -49,7 +49,7 @@ build_one <- function(scenario_id, protocol_file, truth_file, composite_file) {
 
     for (edge_label in axis$branch_id) {
       state_value <- classification$line[[edge_label]]
-      state_name <- if (state_value %in% c("NA_fuse", "NA_struct")) state_value else "observed"
+      state_name <- if (state_value %in% c("NA_FUSE", "NA_STRUCT")) state_value else "OBSERVED_PRIMITIVE"
       matching_group <- names(Filter(function(x) edge_label %in% x, groups))
       truth_rows[[length(truth_rows) + 1L]] <- data.frame(
         scenario_id = scenario_id,
@@ -57,7 +57,7 @@ build_one <- function(scenario_id, protocol_file, truth_file, composite_file) {
         coordinate_id = unname(label_to_coordinate[[edge_label]]),
         canonical_split_key = unname(label_to_split[[edge_label]]),
         state = state_name,
-        expected_value = if (state_name == "observed") state_value else "NA",
+        expected_value = if (state_name == "OBSERVED_PRIMITIVE") state_value else "NA",
         composite_id = if (length(matching_group)) matching_group[[1]] else "",
         composite_members = if (length(matching_group)) paste(sort(unname(label_to_coordinate[groups[[matching_group[[1]]]]])), collapse = ",") else "",
         deleted_taxon = protocol$deleted_taxon[[i]],

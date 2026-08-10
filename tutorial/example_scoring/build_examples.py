@@ -25,9 +25,9 @@ def build(participant: str, fail_one_observed: bool):
     records = []
     failed = False
     for truth in read_truth():
-        status = "numeric" if truth["state"] == "observed" else "missing"
+        status = "numeric" if truth["state"] == "OBSERVED_PRIMITIVE" else "missing"
         value = truth["expected_value"]
-        if fail_one_observed and not failed and truth["state"] == "observed":
+        if fail_one_observed and not failed and truth["state"] == "OBSERVED_PRIMITIVE":
             status = "missing"
             value = "NA"
             failed = True

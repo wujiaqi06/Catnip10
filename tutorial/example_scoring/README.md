@@ -3,7 +3,7 @@
 These small cases exercise the public scorer without imitating either anonymous participant.
 
 - `pass_output.tsv`: the complete expected key set is supplied and every exposed primitive condition matches the oracle.
-- `fail_output.tsv`: the complete key set is supplied but one exposed observed primitive value is missing.
+- `fail_output.tsv`: the complete key set is supplied but one exposed `OBSERVED_PRIMITIVE` value is missing.
 - `not_exposed_output.tsv`: a native endpoint/path value makes no primitive-axis claim.
 
 Each case has a matching exposure declaration. The repository test suite checks the expected overall disposition.

@@ -17,7 +17,7 @@ output_value
 declared_coordinate_semantics
 ```
 
-Use literal `NA` for missing numeric values. Preserve zeros as numeric observations. `output_state` may be `observed`, `NA_fuse`, `NA_struct`, `not_exposed`, or `unresolved`; use `not_exposed` when a layer does not claim a state. Validate every coordinate crosswalk against canonical split keys.
+Use literal `NA` for missing numeric values. Preserve zeros as numeric observations. `output_state` may be `OBSERVED_PRIMITIVE`, `NA_FUSE`, `NA_STRUCT`, reserved `NA_TOPO`, `not_exposed`, or `unresolved`; use `not_exposed` when a layer does not claim a state. Validate every coordinate crosswalk against canonical split keys.
 
 Provide one exposure TSV row per output layer using the fields in `schemas/exposure.schema.json`. Claims are declared before scoring and are not inferred by the scorer.
 

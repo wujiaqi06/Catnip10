@@ -12,20 +12,20 @@ Scoring is conditional on the machine-readable exposure declaration. Canonical s
 
 ## State check
 
-State scoring compares `output_state` with `observed`, `NA_fuse`, or `NA_struct` only when `exposes_primitive_state=TRUE`. A layer that collapses both ineligible states to generic missingness must declare this check unexposed.
+State scoring compares `output_state` with `OBSERVED_PRIMITIVE`, `NA_FUSE`, `NA_STRUCT`, or reserved `NA_TOPO` only when `exposes_primitive_state=TRUE`. A layer that collapses distinct ineligible states to generic missingness must declare this check unexposed.
 
 ## Availability check
 
-When `exposes_primitive_availability=TRUE`, `numeric` or `present` means available and `missing` or `absent` means unavailable. Oracle `observed` is the only primitive-available state. Native-object availability is not silently reinterpreted as primitive-coordinate availability.
+When `exposes_primitive_availability=TRUE`, `numeric` or `present` means available and `missing` or `absent` means unavailable. Oracle `OBSERVED_PRIMITIVE` is the only primitive-available state. Native-object availability is not silently reinterpreted as primitive-coordinate availability.
 
 ## Numeric check
 
 When `exposes_primitive_numeric=TRUE`:
 
-- expected `observed` plus a numeric match within tolerance is `PASS`;
-- expected `observed` plus missing, nonnumeric, or displaced output is `FAIL`;
-- expected `NA_fuse` or `NA_struct` plus missing output is `PASS`;
-- expected `NA_fuse` or `NA_struct` plus a numeric primitive claim is `FAIL`.
+- expected `OBSERVED_PRIMITIVE` plus a numeric match within tolerance is `PASS`;
+- expected `OBSERVED_PRIMITIVE` plus missing, nonnumeric, or displaced output is `FAIL`;
+- expected `NA_FUSE`, `NA_STRUCT`, or reserved `NA_TOPO` plus missing output is `PASS`;
+- an ineligible state plus a numeric primitive claim is `FAIL`.
 
 Native numerical/path correctness is a separate optional control and requires an independent native expectation. It is not inferred from a primitive truth value that happens to be numerically equal.
 

@@ -19,7 +19,7 @@ CELL_FIELDS = [
     "disposition", "diagnostic_code",
 ]
 SUMMARY_FIELDS = ["participant_id", "output_layer", "metric", "disposition", "count"]
-OUTPUT_STATES = {"observed", "NA_fuse", "NA_struct", "not_exposed", "unresolved"}
+OUTPUT_STATES = {"OBSERVED_PRIMITIVE", "NA_FUSE", "NA_STRUCT", "NA_TOPO", "not_exposed", "unresolved"}
 OUTPUT_STATUSES = {"numeric", "present", "missing", "absent", "not_exposed", "unresolved"}
 
 
@@ -161,7 +161,7 @@ def score_availability(row: dict[str, str], truth: dict[str, str], exposed: bool
         return "UNRESOLVED"
     if status == "not_exposed":
         return "FAIL"
-    expected_available = truth["state"] == "observed"
+    expected_available = truth["state"] == "OBSERVED_PRIMITIVE"
     observed_available = status in {"numeric", "present"}
     return "PASS" if observed_available == expected_available else "FAIL"
 
@@ -174,7 +174,7 @@ def score_numeric(row: dict[str, str], truth: dict[str, str], exposed: bool, tol
         return "UNRESOLVED"
     if status == "not_exposed":
         return "FAIL"
-    if truth["state"] != "observed":
+    if truth["state"] != "OBSERVED_PRIMITIVE":
         return "FAIL" if status in {"numeric", "present"} else "PASS"
     if status != "numeric":
         return "FAIL"
@@ -205,9 +205,9 @@ def diagnostic(truth: dict[str, str], row: dict[str, str], checks: dict[str, str
     if overall == "PASS":
         return "exposed_checks_match"
     if checks["availability"] == "FAIL":
-        return "expected_available_missing" if truth["state"] == "observed" else "expected_ineligible_present"
+        return "expected_available_missing" if truth["state"] == "OBSERVED_PRIMITIVE" else "expected_ineligible_present"
     if checks["numeric"] == "FAIL":
-        if truth["state"] != "observed":
+        if truth["state"] != "OBSERVED_PRIMITIVE":
             return "expected_ineligible_numeric"
         if row["output_status"] != "numeric":
             return "expected_numeric_missing"

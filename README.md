@@ -17,6 +17,76 @@ Native numerical or path correctness is an orthogonal control: a native value ma
 
 The graph truth layer is a declared benchmark foundation. Catnip10 provides the public conformance contract that connects controlled inputs, expected-state and provenance ledgers, declared exposure, canonical alignment, and exposure-aware scoring.
 
+## The graph-theoretic oracle
+
+Catnip10 obtains its expected branch-coordinate states from an implementation-independent graph-reduction procedure. Given the frozen reference tree, whose original edges define the primitive coordinates, the oracle:
+
+1. assigns every original edge a unique primitive identity;
+2. deletes tips absent from the tested taxon set;
+3. repeatedly suppresses every degree-2 internal vertex created by pruning;
+4. propagates original-edge membership by set union whenever two incident edges merge;
+5. adds the incident edge lengths when branch lengths are used;
+6. retains each surviving edge's complete primitive-member set, reduced length and induced canonical taxon split; and
+7. classifies every original primitive coordinate from its membership in the surviving reduced edges.
+
+The formal primitive states are:
+
+- `OBSERVED_PRIMITIVE`: the primitive edge is the sole member of one surviving reduced edge;
+- `NA_FUSE`: the primitive edge survives only inside a composite edge containing at least two original edges;
+- `NA_STRUCT`: the primitive edge belongs to no surviving reduced edge after pruning; and
+- `NA_TOPO`: reserved for topology-driven absence when a benchmark or workflow exposes it; the fixed-topology Catnip10 pruning core does not generate this state.
+
+The oracle emits two linked truth objects: a primitive-coordinate truth table with one authoritative state per original edge, and a composite-edge ledger with one record per surviving composite and its complete original-edge member set.
+
+```text
+function graph_oracle(reference_tree, retained_taxa):
+    G = copy(reference_tree)
+    for each original edge e:
+        members(e) = {e}
+
+    delete tips not in retained_taxa
+
+    while exists suppressible degree-2 internal vertex v:
+        let incident edges be e1, e2
+        create merged edge e*
+        members(e*) = members(e1) union members(e2)
+        length(e*) = length(e1) + length(e2)  # when lengths are used
+        suppress v
+
+    for each primitive edge b:
+        containers = surviving edges whose member set contains b
+        if exactly one container and members(container) == {b}:
+            state(b) = OBSERVED_PRIMITIVE
+        else if exactly one container and |members(container)| > 1:
+            state(b) = NA_FUSE
+        else:
+            state(b) = NA_STRUCT
+
+    return primitive_truth_table, composite_edge_ledger
+```
+
+> **No circular oracle.** Catnip10 does not ask whether a participant agrees with SplitAligner. It asks whether the participant agrees with a separately constructed graph-reduction truth object.
+
+The construction uses neither [SplitAligner](https://github.com/wujiaqi06/SplitAligner) output nor participant output, package-specific branch numbering or participant-specific code. Canonical split keys are used after graph reduction to identify and align coordinates across representations; expected pruning states come from graph deletion, contraction and provenance propagation.
+
+Authoritative public assets:
+
+- [Global deletion truth table](oracle/primitive_truth_tables/global_truth.tsv)
+- [Local deletion truth table](oracle/primitive_truth_tables/local_truth.tsv)
+- [Global composite-edge ledger](oracle/composite_ledgers/global_composites.tsv)
+- [Local composite-edge ledger](oracle/composite_ledgers/local_composites.tsv)
+- [Representation-equivalence manifest](benchmark/representation_controls/representation_manifest.tsv) and [computed certification](benchmark/representation_controls/representation_certification.tsv)
+
+For example, after the first global deletion:
+
+| coordinate | state | composite members |
+|---|---|---|
+| `B2` | `OBSERVED_PRIMITIVE` | — |
+| `B14` | `NA_FUSE` | `{B14,B17}` |
+| `B1` | `NA_STRUCT` | — |
+
+An observed primitive has no `composite_members` entry in the truth table because it is not a composite; its surviving edge carries the singleton member set `{B2}` internally.
+
 Figures use the `t10` side as the fixed display-root/outgroup-side location. The public label `t10 = DISPLAY ROOT` is a visualization convention and does not assert a biological or evolutionary root.
 
 ## Score your workflow
@@ -56,7 +126,7 @@ Axis B first requires independently certified strict equivalence, then aligns ou
 
 ## Public/private boundary
 
-The public candidate uses anonymous participant IDs (`method_A`, `method_B`) and contains only normalized benchmark-interface data. True identities, exact source versions, package-specific adapters, commands, patches, raw logs, and source-level debugging evidence are frozen in private archives. `provenance_public/participant_commitments.tsv` publishes combined and participant-specific digests without distributing those archives.
+The public repository uses anonymous participant IDs (`method_A`, `method_B`) and contains only normalized benchmark-interface data. True identities, exact source versions, package-specific adapters, commands, patches, raw logs, and source-level debugging evidence are frozen in private archives. `provenance_public/participant_commitments.tsv` publishes combined and participant-specific digests without distributing those archives.
 
 [SplitAligner](https://github.com/wujiaqi06/SplitAligner) provides Catnip10's methodological foundation and coordinate-construction framework. It is reference infrastructure, not the identity of either anonymous participant.
 

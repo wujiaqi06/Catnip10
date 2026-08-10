@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Promoted the implementation-independent graph-theoretic oracle, pseudocode, no-circularity rule and direct truth/ledger links in the public README.
+- Replaced ambiguous `observed` state labels with the formal `OBSERVED_PRIMITIVE`, `NA_FUSE`, `NA_STRUCT`, and reserved `NA_TOPO` machine-readable contract without changing coordinate classifications.
 - Defined Axis-B numeric equality as `NOT-EXPOSED` when both equivalent representations lack a retained numeric value.
 - Closed the README certification-to-scoring provenance chain and linked SplitAligner as the methodological foundation.
 - Added canonical repository metadata and a minimal public GitHub Actions test workflow.

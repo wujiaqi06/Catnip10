@@ -43,22 +43,27 @@ class CleanroomContractTests(unittest.TestCase):
         self.assertEqual({r["coordinate_id"] for r in table}, {f"B{i}" for i in range(1, 18)})
         self.assertEqual(len({r["canonical_split_key"] for r in table}), 17)
 
-    def test_truth_tables_remain_frozen(self):
+    def test_truth_tables_follow_formal_state_contract(self):
         namespace = {
             r["coordinate_id"]: r["canonical_split_key"]
             for r in rows(ROOT / "benchmark" / "reference_tree" / "branch_namespace.tsv")
         }
+        expected_counts = {
+            "global_truth.tsv": Counter({"OBSERVED_PRIMITIVE": 72, "NA_STRUCT": 39, "NA_FUSE": 25}),
+            "local_truth.tsv": Counter({"OBSERVED_PRIMITIVE": 69, "NA_STRUCT": 43, "NA_FUSE": 24}),
+        }
         for name in ("global_truth.tsv", "local_truth.tsv"):
             table = rows(ROOT / "oracle" / "primitive_truth_tables" / name)
             self.assertEqual(len(table), 136)
+            self.assertEqual(Counter(row["state"] for row in table), expected_counts[name])
             for row in table:
-                self.assertIn(row["state"], {"observed", "NA_fuse", "NA_struct"})
+                self.assertIn(row["state"], {"OBSERVED_PRIMITIVE", "NA_FUSE", "NA_STRUCT", "NA_TOPO"})
                 self.assertEqual(row["canonical_split_key"], namespace[row["coordinate_id"]])
-                if row["state"] == "observed":
+                if row["state"] == "OBSERVED_PRIMITIVE":
                     float(row["expected_value"])
                 else:
                     self.assertEqual(row["expected_value"], "NA")
-                if row["state"] == "NA_fuse":
+                if row["state"] == "NA_FUSE":
                     self.assertTrue(row["composite_id"])
                     self.assertIn(row["coordinate_id"], row["composite_members"].split(","))
 

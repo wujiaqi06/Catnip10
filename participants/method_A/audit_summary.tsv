@@ -1,0 +1,10 @@
+participant_id	output_layer	metric	disposition	count
+method_A	primitive_axis	adapter_validation	PASS	272
+method_A	primitive_axis	availability	FAIL	18
+method_A	primitive_axis	availability	PASS	254
+method_A	primitive_axis	identity	PASS	272
+method_A	primitive_axis	numeric	FAIL	18
+method_A	primitive_axis	numeric	PASS	254
+method_A	primitive_axis	overall	FAIL	18
+method_A	primitive_axis	overall	PASS	254
+method_A	primitive_axis	state	NOT-EXPOSED	272

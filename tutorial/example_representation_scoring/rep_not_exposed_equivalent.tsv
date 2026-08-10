@@ -1,0 +1,2 @@
+participant_id	scenario_id	step_id	coordinate_id	canonical_split_key	output_layer	output_state	output_status	output_value	declared_coordinate_semantics
+rep_not_exposed	representation_control	display_root_comparison	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	native_path	not_exposed	numeric	1.464364133	endpoint_defined_native_path

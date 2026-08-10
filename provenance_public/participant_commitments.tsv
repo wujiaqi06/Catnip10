@@ -1,0 +1,5 @@
+participant_id	commitment_type	sha256	created_utc	note
+method_A	combined_private_provenance_archive	18ff5c54e435fa2693ba0e9e3c39660b7a9772604dd8f528020ae3662fdad11d	2026-08-09T12:59:03Z	Existing combined sealed archive; private and not distributed.
+method_A	participant_specific_private_provenance_archive	34e279d10a897e23ca2e2f8e152e3ce3c922efe71e6b8864005a84f18cf5f809	2026-08-09T19:03:45Z	Method A selective-disclosure archive; private and not distributed.
+method_B	combined_private_provenance_archive	18ff5c54e435fa2693ba0e9e3c39660b7a9772604dd8f528020ae3662fdad11d	2026-08-09T12:59:03Z	Existing combined sealed archive; private and not distributed.
+method_B	participant_specific_private_provenance_archive	30eee20435aefdbbdc1f63a3041ce44a9d5adfb452660fe2983dbda083f05d87	2026-08-09T19:03:41Z	Method B selective-disclosure archive; private and not distributed.

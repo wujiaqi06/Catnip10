@@ -1,0 +1,13 @@
+participant_id	output_layer	metric	disposition	count
+method_B	availability	adapter_validation	PASS	272
+method_B	availability	availability	NOT-EXPOSED	272
+method_B	availability	identity	NOT-EXPOSED	272
+method_B	availability	numeric	NOT-EXPOSED	272
+method_B	availability	overall	NOT-EXPOSED	272
+method_B	availability	state	NOT-EXPOSED	272
+method_B	native_distance	adapter_validation	PASS	272
+method_B	native_distance	availability	NOT-EXPOSED	272
+method_B	native_distance	identity	NOT-EXPOSED	272
+method_B	native_distance	numeric	NOT-EXPOSED	272
+method_B	native_distance	overall	NOT-EXPOSED	272
+method_B	native_distance	state	NOT-EXPOSED	272

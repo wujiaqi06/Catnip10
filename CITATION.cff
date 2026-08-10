@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the Catnip10 repository release used in your analysis."
+title: "Catnip10: a deterministic conformance benchmark for branch-coordinate workflows"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Jiaqi
+license: MIT
+repository-code: "https://github.com/wujiaqi06/Catnip10"
+url: "https://github.com/wujiaqi06/Catnip10"

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catnip10 normalized participant-output row",
+  "type": "object",
+  "required": ["participant_id", "scenario_id", "step_id", "coordinate_id", "canonical_split_key", "output_layer", "output_state", "output_status", "output_value", "declared_coordinate_semantics"],
+  "properties": {
+    "participant_id": {"type": "string"},
+    "scenario_id": {"type": "string"},
+    "step_id": {"type": "string"},
+    "coordinate_id": {"pattern": "^B([1-9]|1[0-7])$"},
+    "canonical_split_key": {"type": "string"},
+    "output_layer": {"type": "string"},
+    "output_state": {"enum": ["observed", "NA_fuse", "NA_struct", "not_exposed", "unresolved"]},
+    "output_status": {"enum": ["numeric", "present", "missing", "absent", "not_exposed", "unresolved"]},
+    "output_value": {"type": "string"},
+    "declared_coordinate_semantics": {"type": "string"}
+  },
+  "additionalProperties": true
+}

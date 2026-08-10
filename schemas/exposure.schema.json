@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catnip10 output-layer exposure row",
+  "type": "object",
+  "required": ["participant_id", "output_layer", "declared_coordinate_semantics", "claims_primitive_axis_alignment", "exposes_primitive_state", "exposes_primitive_availability", "exposes_primitive_numeric", "exposes_representation_identity", "exposes_representation_state", "exposes_representation_availability", "exposes_representation_numeric", "expects_numeric_representation_invariance", "numeric_tolerance", "normalized_output_file"],
+  "properties": {
+    "participant_id": {"type": "string"},
+    "output_layer": {"type": "string"},
+    "declared_coordinate_semantics": {"type": "string"},
+    "claims_primitive_axis_alignment": {"enum": ["TRUE", "FALSE"]},
+    "exposes_primitive_state": {"enum": ["TRUE", "FALSE"]},
+    "exposes_primitive_availability": {"enum": ["TRUE", "FALSE"]},
+    "exposes_primitive_numeric": {"enum": ["TRUE", "FALSE"]},
+    "exposes_representation_identity": {"enum": ["TRUE", "FALSE"]},
+    "exposes_representation_state": {"enum": ["TRUE", "FALSE"]},
+    "exposes_representation_availability": {"enum": ["TRUE", "FALSE"]},
+    "exposes_representation_numeric": {"enum": ["TRUE", "FALSE"]},
+    "expects_numeric_representation_invariance": {"enum": ["TRUE", "FALSE"]},
+    "numeric_tolerance": {"type": "string"},
+    "normalized_output_file": {"type": "string"}
+  },
+  "additionalProperties": false
+}

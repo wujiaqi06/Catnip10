@@ -1,0 +1,12 @@
+scenario_id	step_id	composite_id	composite_members	primitive_edge_labels	composite_value	endpoint_1	endpoint_2
+local_pruning	mid_step1	B12|B13	B12,B13	N_13,N_14	1.4608800169	N_12	N_14
+local_pruning	mid_step2	B12|B13	B12,B13	N_13,N_14	1.4608800169	N_12	N_14
+local_pruning	mid_step2	B11|B5	B11,B5	N_15,t4	0.8371730952	N_14	t4
+local_pruning	mid_step3	B12|B13|B6	B12,B13,B6	N_13,N_14,t9	2.2968842769	N_12	t9
+local_pruning	mid_step4	B14|B2	B14,B2	N_12,t1	1.1276018966	__ROOT__	t1
+local_pruning	mid_step5	B14|B2	B14,B2	N_12,t1	1.1276018966	__ROOT__	t1
+local_pruning	mid_step5	B15|B8	B15,B8	N_17,t2	1.4962248707	N_16	t2
+local_pruning	mid_step6	B14|B2	B14,B2	N_12,t1	1.1276018966	__ROOT__	t1
+local_pruning	mid_step6	B16|B17	B16,B17	N_16,N_18	0.741543956595	__ROOT__	N_18
+local_pruning	mid_step7	B14|B2	B14,B2	N_12,t1	1.1276018966	__ROOT__	t1
+local_pruning	mid_step7	B10|B16|B17	B10,B16,B17	N_16,N_18,t6	0.748878103476	__ROOT__	t6

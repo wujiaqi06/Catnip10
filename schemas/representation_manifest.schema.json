@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catnip10 representation-control row",
+  "type": "object",
+  "required": ["representation_id", "transformation", "serialization_changed", "child_order_changed", "actual_display_root_shift", "tips_equivalent", "splits_equivalent", "split_lengths_equivalent", "newick_file"],
+  "properties": {
+    "representation_id": {"type": "string"},
+    "transformation": {"type": "string"},
+    "serialization_changed": {"enum": ["TRUE", "FALSE"]},
+    "child_order_changed": {"enum": ["TRUE", "FALSE"]},
+    "actual_display_root_shift": {"enum": ["TRUE", "FALSE"]},
+    "tips_equivalent": {"enum": ["TRUE", "FALSE"]},
+    "splits_equivalent": {"enum": ["TRUE", "FALSE"]},
+    "split_lengths_equivalent": {"enum": ["TRUE", "FALSE"]},
+    "newick_file": {"type": "string"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+representation_id	transformation	serialization_changed	child_order_changed	actual_display_root_shift	tips_equivalent	splits_equivalent	split_lengths_equivalent	newick_file
+baseline	baseline representation	FALSE	FALSE	FALSE	TRUE	TRUE	TRUE	variants/baseline_unrooted.nwk
+child_order_rotation	rotate internal child order	TRUE	TRUE	FALSE	TRUE	TRUE	TRUE	variants/child_order_rotated_all.nwk
+postorder_serialization_noop	request postorder serialization; emitted bytes unchanged	FALSE	FALSE	FALSE	TRUE	TRUE	TRUE	variants/postorder_edge_order.nwk
+display_root_shift_request_noop	request display-root shift; serialized child order changed but root-incident tip partition did not	TRUE	TRUE	FALSE	TRUE	TRUE	TRUE	variants/display_root_shift_request_noop.nwk
+display_root_shift_true	move display root from N_11 to adjacent internal vertex N_12 without changing unrooted edges or lengths	TRUE	TRUE	TRUE	TRUE	TRUE	TRUE	variants/display_root_shift_true.nwk

@@ -1,0 +1,9 @@
+scenario_id	step_id	B1	B2	B3	B4	B5	B6	B7	B8	B9	B10	B11	B12	B13	B14	B15	B16	B17
+local_pruning	mid_step0	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric
+local_pruning	mid_step1	numeric	numeric	missing	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	numeric	missing	missing	numeric	numeric	numeric
+local_pruning	mid_step2	numeric	numeric	missing	missing	numeric	numeric	numeric	numeric	numeric	numeric	missing	missing	missing	missing	numeric	numeric	numeric
+local_pruning	mid_step3	numeric	numeric	missing	missing	missing	numeric	numeric	numeric	numeric	numeric	missing	missing	missing	missing	numeric	numeric	numeric
+local_pruning	mid_step4	numeric	numeric	missing	missing	missing	missing	numeric	numeric	numeric	numeric	missing	missing	missing	missing	numeric	numeric	numeric
+local_pruning	mid_step5	numeric	numeric	missing	missing	missing	missing	missing	numeric	numeric	numeric	missing	missing	missing	missing	missing	numeric	missing
+local_pruning	mid_step6	numeric	numeric	missing	missing	missing	missing	missing	missing	numeric	numeric	missing	missing	missing	missing	missing	numeric	missing
+local_pruning	mid_step7	numeric	numeric	missing	missing	missing	missing	missing	missing	missing	numeric	missing	missing	missing	missing	missing	missing	missing

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catnip10 primitive truth-table row",
+  "type": "object",
+  "required": ["scenario_id", "step_id", "coordinate_id", "canonical_split_key", "state", "expected_value", "composite_id", "composite_members", "deleted_taxon", "retained_taxa"],
+  "properties": {
+    "scenario_id": {"type": "string"},
+    "step_id": {"type": "string"},
+    "coordinate_id": {"pattern": "^B([1-9]|1[0-7])$"},
+    "canonical_split_key": {"type": "string"},
+    "state": {"enum": ["observed", "NA_fuse", "NA_struct"]},
+    "expected_value": {"type": "string"},
+    "composite_id": {"type": "string"},
+    "composite_members": {"type": "string"},
+    "deleted_taxon": {"type": "string"},
+    "retained_taxa": {"type": "string"}
+  },
+  "additionalProperties": false
+}

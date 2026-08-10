@@ -1,0 +1,137 @@
+scenario_id	step_id	coordinate_id	canonical_split_key	state	expected_value	composite_id	composite_members	deleted_taxon	retained_taxa
+global_pruning	main_step0	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	observed	1.464364133				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	observed	0.1387101677				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	observed	0.9888917289				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	observed	0.9466682326				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	observed	0.0824375581				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	observed	0.5142117843				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	observed	0.3902034671				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	observed	0.9057381309				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	observed	0.4469696281				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	observed	0.83600426				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	observed	0.7375956178				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	observed	0.8110551413				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	observed	0.3881082828				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	observed	0.6851697294				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	observed	0.003948338795				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step0	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881				t10,t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	NA_fuse	NA	B14|B17	B14,B17	t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	observed	0.9888917289			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	observed	0.9466682326			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	observed	0.0824375581			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	observed	0.5142117843			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	observed	0.3902034671			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	observed	0.9057381309			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	observed	0.4469696281			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	observed	0.83600426			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	NA_fuse	NA	B14|B17	B14,B17	t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	observed	0.8110551413			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	observed	0.3881082828			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	observed	0.6851697294			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	observed	0.003948338795			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step1	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881			t10	t1,t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	NA_fuse	NA	B13|B14|B17	B13,B14,B17	t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	NA_fuse	NA	B13|B14|B17	B13,B14,B17	t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	observed	0.0824375581			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	observed	0.5142117843			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	observed	0.3902034671			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	observed	0.9057381309			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	observed	0.4469696281			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	observed	0.83600426			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	NA_fuse	NA	B13|B14|B17	B13,B14,B17	t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	observed	0.8110551413			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	observed	0.3881082828			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	observed	0.6851697294			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	observed	0.003948338795			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step2	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881			t1	t8,t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	NA_struct	NA			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	observed	0.3902034671			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	observed	0.9057381309			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	observed	0.4469696281			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	observed	0.83600426			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	observed	0.8110551413			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	observed	0.3881082828			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	observed	0.6851697294			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	observed	0.003948338795			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step3	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881			t8	t7,t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	NA_struct	NA			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	NA_fuse	NA	B11|B5	B11,B5	t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	NA_struct	NA			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	NA_fuse	NA	B11|B5	B11,B5	t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	observed	0.83600426			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	NA_fuse	NA	B12|B13|B14|B17	B12,B13,B14,B17	t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	observed	0.8110551413			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	observed	0.3881082828			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	observed	0.6851697294			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	observed	0.003948338795			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step4	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881			t7	t4,t9,t5,t2,t3,t6
+global_pruning	main_step5	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	NA_fuse	NA	B12|B13|B14|B17|B6	B12,B13,B14,B17,B6	t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	NA_fuse	NA	B12|B13|B14|B17|B6	B12,B13,B14,B17,B6	t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	NA_struct	NA			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	NA_fuse	NA	B12|B13|B14|B17|B6	B12,B13,B14,B17,B6	t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	NA_struct	NA			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	NA_struct	NA			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	NA_struct	NA			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	NA_fuse	NA	B12|B13|B14|B17|B6	B12,B13,B14,B17,B6	t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	NA_fuse	NA	B12|B13|B14|B17|B6	B12,B13,B14,B17,B6	t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	observed	0.8110551413			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	observed	0.3881082828			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	observed	0.6851697294			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	observed	0.003948338795			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803			t4	t9,t5,t2,t3,t6
+global_pruning	main_step5	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881			t4	t9,t5,t2,t3,t6
+global_pruning	main_step6	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	NA_struct	NA			t9	t5,t2,t3,t6
+global_pruning	main_step6	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	NA_fuse	NA	B15|B16	B15,B16	t9	t5,t2,t3,t6
+global_pruning	main_step6	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	observed	0.3881082828			t9	t5,t2,t3,t6
+global_pruning	main_step6	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	observed	0.6851697294			t9	t5,t2,t3,t6
+global_pruning	main_step6	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	NA_fuse	NA	B15|B16	B15,B16	t9	t5,t2,t3,t6
+global_pruning	main_step6	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803			t9	t5,t2,t3,t6
+global_pruning	main_step6	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881			t9	t5,t2,t3,t6
+global_pruning	main_step7	B1	t10||t1,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B14	t1,t4,t7,t8,t9||t10,t2,t3,t5,t6	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B2	t1||t10,t2,t3,t4,t5,t6,t7,t8,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B13	t4,t7,t8,t9||t1,t10,t2,t3,t5,t6	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B3	t8||t1,t10,t2,t3,t4,t5,t6,t7,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B12	t4,t7,t9||t1,t10,t2,t3,t5,t6,t8	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B11	t4,t7||t1,t10,t2,t3,t5,t6,t8,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B4	t7||t1,t10,t2,t3,t4,t5,t6,t8,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B5	t4||t1,t10,t2,t3,t5,t6,t7,t8,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B6	t9||t1,t10,t2,t3,t4,t5,t6,t7,t8	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B17	t2,t3,t5,t6||t1,t10,t4,t7,t8,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B15	t2,t5||t1,t10,t3,t4,t6,t7,t8,t9	NA_fuse	NA	B15|B16|B8	B15,B16,B8	t5	t2,t3,t6
+global_pruning	main_step7	B7	t5||t1,t10,t2,t3,t4,t6,t7,t8,t9	NA_struct	NA			t5	t2,t3,t6
+global_pruning	main_step7	B8	t2||t1,t10,t3,t4,t5,t6,t7,t8,t9	NA_fuse	NA	B15|B16|B8	B15,B16,B8	t5	t2,t3,t6
+global_pruning	main_step7	B16	t3,t6||t1,t10,t2,t4,t5,t7,t8,t9	NA_fuse	NA	B15|B16|B8	B15,B16,B8	t5	t2,t3,t6
+global_pruning	main_step7	B9	t3||t1,t10,t2,t4,t5,t6,t7,t8,t9	observed	0.8329160803			t5	t2,t3,t6
+global_pruning	main_step7	B10	t6||t1,t10,t2,t3,t4,t5,t7,t8,t9	observed	0.007334146881			t5	t2,t3,t6

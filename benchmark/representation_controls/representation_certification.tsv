@@ -1,0 +1,6 @@
+representation_id	baseline_representation_id	serialization_changed	child_order_changed	actual_display_root_shift	tips_equivalent	splits_equivalent	split_lengths_equivalent	strict_equivalence	newick_file
+baseline	baseline	FALSE	FALSE	FALSE	TRUE	TRUE	TRUE	TRUE	variants/baseline_unrooted.nwk
+child_order_rotation	baseline	TRUE	TRUE	FALSE	TRUE	TRUE	TRUE	TRUE	variants/child_order_rotated_all.nwk
+postorder_serialization_noop	baseline	FALSE	FALSE	FALSE	TRUE	TRUE	TRUE	TRUE	variants/postorder_edge_order.nwk
+display_root_shift_request_noop	baseline	TRUE	TRUE	FALSE	TRUE	TRUE	TRUE	TRUE	variants/display_root_shift_request_noop.nwk
+display_root_shift_true	baseline	TRUE	TRUE	TRUE	TRUE	TRUE	TRUE	TRUE	variants/display_root_shift_true.nwk

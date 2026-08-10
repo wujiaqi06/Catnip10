@@ -4,6 +4,16 @@ Catnip10 is a deterministic 10-tip conformance benchmark for branch-coordinate w
 
 Small enough to trace completely. Structured enough to test every declared coordinate claim.
 
+> **We may be small, but we see all.**
+
+<p align="center">
+  <img src="assets/catnip10_mascot.jpg"
+       alt="Catnip10 mascot: the 10-tip audit tree with t10 marked as DISPLAY ROOT"
+       width="520">
+</p>
+
+<p align="center"><em>Project mascot; authoritative benchmark trees and truth tables are provided separately as machine-readable assets.</em></p>
+
 ## What it tests
 
 Catnip10 freezes a full-tree primitive branch axis, two controlled pruning schedules, graph-derived expected states, composite provenance ledgers, and representation controls. A workflow can expose standardized branch-indexed output and be scored cell by cell without making its internal implementation public.

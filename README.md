@@ -4,6 +4,8 @@ Catnip10 is a deterministic 10-tip conformance benchmark for branch-coordinate w
 
 Small enough to trace completely. Structured enough to test every declared coordinate claim.
 
+**Interactive tutorial:** [Catnip10 web guide](https://wujiaqi06.github.io/catnip10/)
+
 > **We may be small, but we see all.**
 
 <p align="center">

@@ -257,7 +257,10 @@ class CleanroomContractTests(unittest.TestCase):
         github_repository = re.compile(r"https?://(?:www\.)?github\.com/([^/\s]+/[^/\s?#)\]}>\"']+)")
         allowed_repositories = {"wujiaqi06/Catnip10", "wujiaqi06/SplitAligner"}
         for path in ROOT.rglob("*"):
-            if not path.is_file() or path.suffix.lower() in {".png", ".jpg", ".jpeg", ".pdf"}:
+            relative = path.relative_to(ROOT)
+            if ".git" in relative.parts or "__pycache__" in relative.parts:
+                continue
+            if not path.is_file() or path.suffix.lower() in {".pyc", ".png", ".jpg", ".jpeg", ".pdf"}:
                 continue
             text = path.read_text(encoding="utf-8", errors="ignore")
             self.assertIsNone(user_path.search(text), str(path))

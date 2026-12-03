@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 from collections import Counter, defaultdict
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Iterable
 
@@ -62,6 +64,22 @@ def load_exposures(records: list[dict[str, str]]) -> dict[tuple[str, str], dict[
         key = (row["participant_id"], row["output_layer"])
         if key in index:
             raise SubmissionValidationError(f"Duplicate exposure row: {key}")
+        token = row.get("numeric_tolerance")
+        message = (
+            f"numeric_tolerance for {key} must be a finite, nonnegative number "
+            f"encoded as text, observed {token!r}"
+        )
+        if not isinstance(token, str):
+            raise SubmissionValidationError(message)
+        try:
+            declared = Decimal(token)
+            tolerance = float(token)
+        except (InvalidOperation, ValueError) as error:
+            raise SubmissionValidationError(message) from error
+        # Check the declaration's sign before binary64 rounding: a tiny
+        # negative value must not evade validation by underflowing to -0.0.
+        if not declared.is_finite() or declared < 0 or not math.isfinite(tolerance):
+            raise SubmissionValidationError(message)
         parsed = {
             **row,
             "claims_primitive": as_bool(row["claims_primitive_axis_alignment"], "claims_primitive_axis_alignment"),
@@ -73,7 +91,7 @@ def load_exposures(records: list[dict[str, str]]) -> dict[tuple[str, str], dict[
             "representation_availability": as_bool(row["exposes_representation_availability"], "exposes_representation_availability"),
             "representation_numeric": as_bool(row["exposes_representation_numeric"], "exposes_representation_numeric"),
             "numeric_invariant": as_bool(row["expects_numeric_representation_invariance"], "expects_numeric_representation_invariance"),
-            "tolerance": float(row["numeric_tolerance"]),
+            "tolerance": tolerance,
         }
         if not parsed["claims_primitive"] and any(parsed[name] for name in ("state", "availability", "numeric")):
             raise SubmissionValidationError(f"{key} exposes primitive checks while primitive alignment is FALSE")
@@ -169,6 +187,10 @@ def score_availability(row: dict[str, str], truth: dict[str, str], exposed: bool
 def score_numeric(row: dict[str, str], truth: dict[str, str], exposed: bool, tolerance: float) -> str:
     if not exposed:
         return "NOT-EXPOSED"
+    # Public entry points validate exposure first; keep this comparison safe
+    # when called directly as well. Inf <= Inf must never certify a number.
+    if not math.isfinite(tolerance) or tolerance < 0:
+        return "FAIL"
     status = row["output_status"]
     if status == "unresolved":
         return "UNRESOLVED"
@@ -182,6 +204,8 @@ def score_numeric(row: dict[str, str], truth: dict[str, str], exposed: bool, tol
         observed = float(row["output_value"])
         expected = float(truth["expected_value"])
     except ValueError:
+        return "FAIL"
+    if not math.isfinite(observed) or not math.isfinite(expected):
         return "FAIL"
     return "PASS" if abs(observed - expected) <= tolerance else "FAIL"
 

@@ -74,7 +74,11 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    write_tsv(args.output, certify(root, args.manifest))
+    try:
+        records = certify(root, args.manifest)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    write_tsv(args.output, records)
 
 
 if __name__ == "__main__":

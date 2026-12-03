@@ -6,8 +6,10 @@ from __future__ import annotations
 import argparse
 import csv
 import importlib.util
+import math
 import sys
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 
@@ -22,7 +24,10 @@ CELL_FIELDS = [
 SUMMARY_FIELDS = ["participant_id", "output_layer", "metric", "disposition", "count"]
 
 
+@lru_cache(maxsize=1)
 def load_axis_a_module(root: Path):
+    # main() and score_rows() must share the same validation exception class.
+    # Reloading the module creates a new class that bypasses the CLI handler.
     path = root / "tools" / "score_participant.py"
     spec = importlib.util.spec_from_file_location("catnip10_axis_a", path)
     module = importlib.util.module_from_spec(spec)
@@ -110,6 +115,8 @@ def score_availability(baseline, equivalent, exposed):
 def score_numeric(baseline, equivalent, exposed, invariant, tolerance):
     if not exposed or not invariant:
         return "NOT-EXPOSED"
+    if not math.isfinite(tolerance) or tolerance < 0:
+        return "FAIL"
     left_available = available(baseline["output_status"])
     right_available = available(equivalent["output_status"])
     if left_available != right_available:
@@ -123,6 +130,8 @@ def score_numeric(baseline, equivalent, exposed, invariant, tolerance):
         right = float(equivalent["output_value"])
     except ValueError:
         return "UNRESOLVED"
+    if not math.isfinite(left) or not math.isfinite(right):
+        return "FAIL"
     return "PASS" if abs(left - right) <= tolerance else "FAIL"
 
 

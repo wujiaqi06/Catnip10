@@ -16,7 +16,7 @@
     "exposes_representation_availability": {"enum": ["TRUE", "FALSE"]},
     "exposes_representation_numeric": {"enum": ["TRUE", "FALSE"]},
     "expects_numeric_representation_invariance": {"enum": ["TRUE", "FALSE"]},
-    "numeric_tolerance": {"type": "string"},
+    "numeric_tolerance": {"type": "string", "description": "Finite, nonnegative absolute tolerance encoded as text; validated by both scoring tools. Zero requires exact numeric equality."},
     "normalized_output_file": {"type": "string"}
   },
   "additionalProperties": false

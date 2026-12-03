@@ -2,6 +2,12 @@
 
 Representation controls test whether two serialized trees describe the same weighted unrooted split set.
 
+Both trees must have nonempty, unique terminal labels before their tips or splits
+are converted to sets. A repeated label is an invalid tree input, even when its
+branch length matches an existing edge; it cannot certify strict equivalence or
+a display-root shift. Certification rejects an invalid baseline or control
+before writing the output table.
+
 For every control, compute independently:
 
 1. identical tip sets;

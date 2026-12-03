@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Required finite, nonnegative numeric tolerances at submission load time and made Axis-B command-line validation errors consistent with Axis A. Non-finite comparison values now fail numeric scoring.
+- Rejected duplicate or empty tip labels before representation-equivalence certification, including invalid baseline trees; existing valid certification assets and participant ledgers are unchanged.
+- Added regression controls for finite signed values, zero tolerance, invalid numeric inputs, and invalid representation trees.
 - Promoted the implementation-independent graph-theoretic oracle, pseudocode, no-circularity rule and direct truth/ledger links in the public README.
 - Replaced ambiguous `observed` state labels with the formal `OBSERVED_PRIMITIVE`, `NA_FUSE`, `NA_STRUCT`, and reserved `NA_TOPO` machine-readable contract without changing coordinate classifications.
 - Defined Axis-B numeric equality as `NOT-EXPOSED` when both equivalent representations lack a retained numeric value.

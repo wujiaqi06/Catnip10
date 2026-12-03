@@ -28,6 +28,8 @@ class NewickParser:
         self._space()
         if self.pos != len(self.text):
             raise ValueError(f"Unexpected Newick content at position {self.pos}")
+        # Validate terminal identities before callers normalize them to sets.
+        tip_set(node)
         return node
 
     def _subtree(self) -> Node:
@@ -74,13 +76,19 @@ class NewickParser:
 
 
 def tip_set(node: Node) -> set[str]:
-    if not node.children:
-        if not node.label:
-            raise ValueError("A terminal node has no label")
-        return {node.label}
+    """Collect tips without allowing set normalization to hide repeated labels."""
     tips: set[str] = set()
-    for child in node.children:
-        tips.update(tip_set(child))
+    pending = [node]
+    while pending:
+        current = pending.pop()
+        if current.children:
+            pending.extend(reversed(current.children))
+            continue
+        if not current.label or not current.label.strip():
+            raise ValueError("A terminal node has no label")
+        if current.label in tips:
+            raise ValueError(f"Duplicate terminal taxon label: {current.label!r}")
+        tips.add(current.label)
     return tips
 
 
@@ -131,7 +139,10 @@ def labeled_splits(root: Node) -> dict[str, tuple[str, float]]:
 
 
 def read_newick(path: Path) -> Node:
-    return NewickParser(path.read_text(encoding="utf-8")).parse()
+    try:
+        return NewickParser(path.read_text(encoding="utf-8")).parse()
+    except ValueError as error:
+        raise ValueError(f"{path}: {error}") from error
 
 
 def ordered_topology_signature(node: Node) -> tuple:
@@ -154,6 +165,7 @@ def display_root_signature(root: Node) -> tuple[tuple[str, ...], ...]:
     changes the incident tip partition.
     """
 
+    tip_set(root)
     if len(root.children) < 2:
         raise ValueError("A display root must have at least two incident subtrees")
     return tuple(sorted(tuple(sorted(tip_set(child))) for child in root.children))
